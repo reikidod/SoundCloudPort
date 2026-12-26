@@ -18,8 +18,8 @@ public static class NetworkClientFactory
             if (!Uri.TryCreate(settings.ProxyAddress, UriKind.Absolute, out var proxyUri))
                 throw new InvalidOperationException("Укажи корректный адрес прокси.");
 
-            if (proxyUri.Scheme is not ("http" or "https" or "socks5"))
-                throw new InvalidOperationException("Поддерживаются HTTP, HTTPS и SOCKS5 прокси.");
+            if (proxyUri.Scheme is not ("http" or "https"))
+                throw new InvalidOperationException("На этом этапе поддерживаются HTTP и HTTPS прокси. Поддержку SOCKS5 добавим отдельным сетевым модулем.");
 
             handler.Proxy = new WebProxy(proxyUri);
             handler.UseProxy = true;
