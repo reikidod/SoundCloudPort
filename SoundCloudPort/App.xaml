@@ -3,35 +3,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <Color x:Key="BackgroundColor">#101216</Color>
-        <Color x:Key="PanelColor">#191D24</Color>
-        <Color x:Key="PanelLightColor">#222833</Color>
-        <Color x:Key="AccentColor">#FF5500</Color>
+        <Color x:Key="BackgroundColor">#202126</Color>
+        <Color x:Key="PanelColor">#25272D</Color>
+        <Color x:Key="PanelLightColor">#30333B</Color>
+        <Color x:Key="AccentColor">#FF5A0A</Color>
         <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
         <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}"/>
         <SolidColorBrush x:Key="PanelLightBrush" Color="{StaticResource PanelLightColor}"/>
         <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
-        <SolidColorBrush x:Key="TextBrush" Color="#F4F5F7"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#9299A5"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#F3F3F5"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#9699A2"/>
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-            <Setter Property="Background" Value="{StaticResource PanelLightBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="Padding" Value="7,5"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Focusable" Value="False"/>
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-            <Setter Property="Background" Value="#11151B"/>
-            <Setter Property="BorderBrush" Value="#343B47"/>
-            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Background" Value="#34363D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,6"/>
             <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Foreground" Value="#A7D5FF"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style TargetType="ComboBox">
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-            <Setter Property="Background" Value="#222833"/>
-            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Background" Value="#30333B"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="11"/>
         </Style>
     </Application.Resources>
 </Application>
