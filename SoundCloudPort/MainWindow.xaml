@@ -137,7 +137,8 @@
             <Border Grid.Row="2" Background="#34363D"/>
 
             <!-- Transport controls -->
-            <Grid Grid.Row="3" Background="#22242A">
+            <Border Grid.Row="3" Background="#22242A" Padding="17,0">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="22"/>
                     <ColumnDefinition Width="25"/>
@@ -172,6 +173,7 @@
                     <ComboBoxItem Content="Понравилось"/>
                 </ComboBox>
             </Grid>
+            </Border>
 
             <!-- Queue -->
             <Border Grid.Row="4" Background="#1E2025" Padding="10,8,10,7">
