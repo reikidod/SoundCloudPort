@@ -10,5 +10,5 @@ public enum NetworkMode
 public sealed class NetworkSettings
 {
     public NetworkMode Mode { get; set; } = NetworkMode.Direct;
-    public string ProxyAddress { get; set; } = "socks5://127.0.0.1:1080";
+    public string ProxyAddress { get; set; } = "http://127.0.0.1:8080";
 }
