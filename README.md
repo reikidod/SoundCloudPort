@@ -1,55 +1,54 @@
 # SoundCloudPort
 
-Windows desktop client prototype built with C# and WPF (.NET 10). The initial implementation is focused on a reliable network layer and a foundation for an official SoundCloud API client.
+A Windows desktop shell for the official SoundCloud website, built with C# / WPF and Microsoft Edge WebView2.
 
-## Current release: 0.2.0
+## Current version: 0.3.0
 
-- Dark WPF desktop shell with SoundCloud-inspired orange accent.
-- Direct connection and Windows VPN routing.
-- HTTP and HTTPS proxy support.
-- SOCKS5 proxy support (no-auth mode).
-- Network settings persist in `%AppData%\SoundCloudPort\settings.json`.
-- Connectivity check against the SoundCloud API host.
-- Self-contained Windows x64 portable package.
+- Native Windows desktop window with a SoundCloud-inspired dark theme.
+- Embedded official SoundCloud website powered by WebView2.
+- Persistent browser profile and website sign-in session.
+- In-app navigation for Home, Discover, Stream, and Likes.
+- Browser back, forward, reload, and SoundCloud-only address entry.
+- Direct, system VPN / proxy, HTTP(S), and SOCKS5 network routing.
+- Network settings stored in the user's AppData SoundCloudPort folder.
+- WebView2 profile stored in the user's LocalAppData SoundCloudPort folder.
 
-## Download
+## Important usage and compliance notes
 
-Get the latest portable Windows x64 build from [GitHub Releases](https://github.com/reikidod/SoundCloudPort/releases). Extract the ZIP and run `SoundCloudPort.exe`. No separate .NET runtime installation is required.
+SoundCloudPort displays the official SoundCloud website inside an embedded browser. Authentication, browsing, and playback are handled by the website itself. The application does not intercept, extract, download, or store audio streams, and does not inject scripts into SoundCloud pages or bypass access controls.
 
-## Network settings
+Embedding the website does not override SoundCloud's terms or guarantee that every embedded-browser use case is approved. Distribution and use must comply with SoundCloud's Website Terms and applicable policies. API features are intentionally not used for website playback.
+
+## Requirements
+
+- Windows 10 / 11
+- Microsoft Edge WebView2 Runtime (normally installed with current Microsoft Edge / Windows)
+
+If WebView2 Runtime is missing, install the Evergreen Runtime from Microsoft's official page:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+## Build
+
+Install the .NET 10 SDK, then run:
+
+    dotnet restore .\SoundCloudPort\SoundCloudPort.csproj
+    dotnet build .\SoundCloudPort\SoundCloudPort.csproj -c Release
+    dotnet run --project .\SoundCloudPort\SoundCloudPort.csproj
+
+## Network routing
+
+- Direct — forces WebView2 to bypass proxy settings.
+- System VPN / proxy — uses the Windows network route and system proxy configuration.
+- Custom proxy — configures the WebView2 Chromium process and connectivity check to use the selected proxy.
 
 Examples:
 
-- Direct: select **Напрямую**.
-- HTTP proxy: `http://127.0.0.1:8080`.
-- HTTPS proxy: `https://proxy.example:8443`.
-- SOCKS5 proxy: `socks5://127.0.0.1:1080`.
+- HTTP: http://127.0.0.1:8080
+- HTTPS: https://proxy.example:8443
+- SOCKS5: socks5://127.0.0.1:1080
 
-The SOCKS5 implementation currently supports servers that do not require username/password authentication. For a VPN application that creates a Windows network tunnel, select **Системный VPN** or **Напрямую**; both use Windows routing and do not create a separate proxy tunnel.
+WebView2 applies proxy arguments when its browser process starts. Restart SoundCloudPort after changing the network route. Proxy username/password authentication is not supported in this initial version.
 
-## Build from source
+## Project direction
 
-Requirements:
-- Windows 10/11
-- .NET 10 SDK
-- Visual Studio Build Tools with the .NET desktop build tools
-
-From the repository root:
-
-```powershell
-dotnet build .\SoundCloudPort\SoundCloudPort.csproj -c Release
-dotnet run --project .\SoundCloudPort\SoundCloudPort.csproj
-```
-
-## Next milestones
-
-- Official OAuth 2.1 authorization with PKCE.
-- API-backed search, track details, and user library.
-- Playback and queue using official stream endpoints.
-- Installer and update flow.
-
-OAuth and API features require credentials for a registered SoundCloud application and must comply with SoundCloud's current developer terms, attribution, and playback rules. The application does not download tracks or bypass content protection.
-
-## Rust migration
-
-C# / WPF is the first Windows implementation. Networking and domain logic are separated into services so they can later be ported to Rust behind equivalent interfaces.
+C# / WPF is the first Windows implementation. Keep the browser shell and platform integration separate from future domain logic so the native shell can be ported to Rust later if needed.

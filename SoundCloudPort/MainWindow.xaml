@@ -1,109 +1,95 @@
 <Window x:Class="SoundCloudPort.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SoundCloudPort" Height="760" Width="1180"
-        MinHeight="650" MinWidth="980"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="SoundCloudPort" Height="820" Width="1360"
+        MinHeight="680" MinWidth="1000"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BackgroundBrush}"
         Foreground="{StaticResource TextBrush}">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="238"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Background="#15191F" Padding="18">
-            <DockPanel>
+        <Border Grid.Column="0" Background="#15191F" Padding="16">
+            <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top">
                     <StackPanel Orientation="Horizontal" Margin="4,8,0,34">
-                        <Border Width="34" Height="34" CornerRadius="10" Background="{StaticResource AccentBrush}">
-                            <TextBlock Text="S" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border Width="36" Height="36" CornerRadius="11" Background="{StaticResource AccentBrush}">
+                            <TextBlock Text="S" FontSize="23" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <TextBlock Text="SoundCloudPort" FontSize="17" FontWeight="SemiBold" Margin="10,6,0,0"/>
+                        <StackPanel Margin="10,2,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="SoundCloudPort" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="DESKTOP EXPERIENCE" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
                     </StackPanel>
-                    <TextBlock Text="WORKSPACE" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,12"/>
-                    <Button Content="⌂   Главная" HorizontalContentAlignment="Left" Margin="0,2" Background="#292F39"/>
-                    <Button Content="⌕   Поиск и обзор" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Подключение SoundCloud API — следующий этап"/>
-                    <Button Content="♫   Медиатека" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Подключение SoundCloud API — следующий этап"/>
-                    <Button Content="☷   Очередь" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Появится вместе с воспроизведением"/>
+                    <TextBlock Text="SOUNDCLOUD" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,10"/>
+                    <Button Content="⌂   Главная" HorizontalContentAlignment="Left" Margin="0,2" Click="Home_Click" Background="#292F39"/>
+                    <Button Content="⌕   Обзор" HorizontalContentAlignment="Left" Margin="0,2" Click="Discover_Click"/>
+                    <Button Content="◷   Лента" HorizontalContentAlignment="Left" Margin="0,2" Click="Stream_Click"/>
+                    <Button Content="♡   Понравилось" HorizontalContentAlignment="Left" Margin="0,2" Click="Likes_Click"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom">
-                    <TextBlock Text="ПОДКЛЮЧЕНИЕ" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,10"/>
-                    <TextBlock Text="Режим сети" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,0,0,6"/>
+                    <Border Height="1" Background="#2A303A" Margin="4,12,4,16"/>
+                    <TextBlock Text="СЕТЬ И ПОДКЛЮЧЕНИЕ" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,10"/>
+                    <TextBlock Text="Маршрут" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,0,0,6"/>
                     <ComboBox x:Name="NetworkModeBox" SelectionChanged="NetworkModeBox_SelectionChanged" SelectedIndex="0">
                         <ComboBoxItem Content="Напрямую"/>
                         <ComboBoxItem Content="Пользовательский прокси"/>
-                        <ComboBoxItem Content="Системный VPN"/>
+                        <ComboBoxItem Content="Системный VPN / proxy"/>
                     </ComboBox>
                     <TextBlock Text="Адрес прокси" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,12,0,6"/>
                     <TextBox x:Name="ProxyAddressBox" Text="http://127.0.0.1:8080"/>
-                    <TextBlock Text="HTTP(S): http://host:port     SOCKS5: socks5://host:port"
-                               Foreground="{StaticResource MutedBrush}" FontSize="9" TextWrapping="Wrap" Margin="8,7,4,0"/>
-                    <Button x:Name="TestConnectionButton" Content="Проверить соединение" Click="TestConnection_Click" Background="{StaticResource AccentBrush}" Margin="0,12,0,0"/>
-                    <TextBlock x:Name="ConnectionStatus" Text="Не проверено" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="8,10,4,0"/>
-                    <TextBlock Text="SoundCloudPort • 0.2.0" Foreground="#68717E" FontSize="10" Margin="8,24,0,0"/>
+                    <TextBlock Text="HTTP(S): host:port   •   SOCKS5: host:port" Foreground="{StaticResource MutedBrush}" FontSize="9" TextWrapping="Wrap" Margin="8,7,4,0"/>
+                    <Button Content="Сохранить настройки сети" Click="SaveNetwork_Click" Margin="0,12,0,0"/>
+                    <Button x:Name="TestConnectionButton" Content="Проверить соединение" Click="TestConnection_Click" Background="{StaticResource AccentBrush}" Margin="0,7,0,0"/>
+                    <TextBlock x:Name="ConnectionStatus" Text="Подготовка браузера…" Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="8,10,4,0"/>
+                    <TextBlock Text="Версия 0.3.0" Foreground="#68717E" FontSize="10" Margin="8,22,0,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
-        <Grid Grid.Column="1" Margin="34,28,34,104">
+        <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="58"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="58"/>
             </Grid.RowDefinitions>
-            <DockPanel Grid.Row="0" Margin="0,0,0,28">
-                <StackPanel>
-                    <TextBlock Text="ТВОЯ МУЗЫКА" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="Bold"/>
-                    <TextBlock Text="С возвращением" FontSize="30" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                    <TextBlock Text="Рабочее пространство для SoundCloud." Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,6,0,0"/>
-                </StackPanel>
-                <Button DockPanel.Dock="Right" Content="Войти в SoundCloud" VerticalAlignment="Center" Padding="18,11" Background="{StaticResource AccentBrush}" Click="Login_Click"/>
-            </DockPanel>
-            <Border Grid.Row="1" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22" Margin="0,0,0,18">
-                <StackPanel>
-                    <TextBlock Text="Сетевое подключение готово к настройке" FontSize="19" FontWeight="SemiBold"/>
-                    <TextBlock Text="Выбери прямое соединение, HTTP/HTTPS или SOCKS5 прокси. Выбор и адрес сохраняются между запусками. Проверка соединения обращается к официальному API-хосту SoundCloud."
-                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" MaxWidth="720"/>
-                </StackPanel>
-            </Border>
-            <Grid Grid.Row="2">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.3*"/>
-                    <ColumnDefinition Width="18"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22">
-                    <StackPanel>
-                        <TextBlock Text="Ближайшие этапы" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="01  Официальная OAuth-авторизация" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
-                        <TextBlock Text="02  Поиск и страницы треков" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
-                        <TextBlock Text="03  Очередь и воспроизведение" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
-                        <TextBlock Text="04  Медиатека и синхронизация" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+            <Border Grid.Row="0" Background="#171B22" BorderBrush="#2A303A" BorderThickness="0,0,0,1" Padding="14,8">
+                <DockPanel LastChildFill="True">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <Button x:Name="BackButton" Content="‹" FontSize="22" Padding="12,3" Click="Back_Click" ToolTip="Назад"/>
+                        <Button x:Name="ForwardButton" Content="›" FontSize="22" Padding="12,3" Margin="5,0,0,0" Click="Forward_Click" ToolTip="Вперёд"/>
+                        <Button Content="↻" FontSize="17" Padding="11,6" Margin="5,0,14,0" Click="Reload_Click" ToolTip="Обновить"/>
                     </StackPanel>
-                </Border>
-                <Border Grid.Column="2" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22">
-                    <StackPanel>
-                        <TextBlock Text="Что работает сейчас" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="Сетевой маршрут: Direct / VPN" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
-                        <TextBlock Text="HTTP(S) и SOCKS5 прокси" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"/>
-                        <TextBlock Text="Автосохранение сетевых настроек" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"/>
-                        <TextBlock Text="Авторизация и музыкальные функции появятся после подключения официальных API credentials." Foreground="#68717E" TextWrapping="Wrap" FontSize="11" Margin="0,18,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="Открыть в браузере ↗" Padding="12,7" Margin="12,0,0,0" Click="OpenExternal_Click"/>
+                    <Grid VerticalAlignment="Center">
+                        <TextBox x:Name="AddressBox" VerticalContentAlignment="Center" KeyDown="AddressBox_KeyDown" ToolTip="Адрес SoundCloud"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Row="1" Background="#101216">
+                <wv2:WebView2 x:Name="Browser" DefaultBackgroundColor="#101216"/>
+                <Border x:Name="BrowserOverlay" Background="#101216" Panel.ZIndex="2">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+                        <Border Width="58" Height="58" CornerRadius="17" Background="{StaticResource AccentBrush}" HorizontalAlignment="Center">
+                            <TextBlock Text="S" FontSize="38" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Запускаем SoundCloud" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                        <TextBlock x:Name="BrowserStatusText" Text="Инициализация встроенного браузера…" Foreground="{StaticResource MutedBrush}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,9,0,0"/>
+                        <Button x:Name="RetryBrowserButton" Content="Повторить запуск" Click="RetryBrowser_Click" Background="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,18,0,0" Visibility="Collapsed"/>
                     </StackPanel>
                 </Border>
             </Grid>
+            <Border Grid.Row="2" Background="#171B22" BorderBrush="#2A303A" BorderThickness="0,1,0,0" Padding="18,9">
+                <DockPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Воспроизведение управляется официальным сайтом SoundCloud" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="SoundCloudPort не перехватывает и не сохраняет аудиопотоки." Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="PageStatusText" DockPanel.Dock="Right" Text="Готов к работе" Foreground="{StaticResource MutedBrush}" FontSize="10" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </DockPanel>
+            </Border>
         </Grid>
-        <Border Grid.Column="1" VerticalAlignment="Bottom" Background="#171B22" BorderBrush="#2A303A" BorderThickness="1,1,0,0" Padding="22,14">
-            <DockPanel>
-                <StackPanel>
-                    <TextBlock Text="Ничего не воспроизводится" FontWeight="SemiBold"/>
-                    <TextBlock Text="Плеер будет активирован после интеграции API" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,3,0,0"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button Content="|◀" Margin="4,0" IsEnabled="False"/>
-                    <Button Content="▶" Margin="4,0" Background="{StaticResource AccentBrush}" IsEnabled="False"/>
-                    <Button Content="▶|" Margin="4,0" IsEnabled="False"/>
-                </StackPanel>
-                <TextBlock DockPanel.Dock="Right" Text="00:00  ━━━━━━━━━  00:00" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
-            </DockPanel>
-        </Border>
     </Grid>
 </Window>
