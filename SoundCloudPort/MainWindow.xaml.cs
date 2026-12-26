@@ -230,6 +230,7 @@ public sealed class TrackItem : INotifyPropertyChanged
 {
     private bool _isCurrent;
     private bool _isLiked;
+    private string _playGlyph;
 
     public TrackItem(int number, string title, string subtitle, string duration, bool isCurrent = false)
     {
@@ -239,6 +240,7 @@ public sealed class TrackItem : INotifyPropertyChanged
         Duration = duration;
         _isCurrent = isCurrent;
         _isLiked = number == 1;
+        _playGlyph = isCurrent ? "Ⅱ" : "▶";
     }
 
     public int Number { get; }
@@ -246,7 +248,16 @@ public sealed class TrackItem : INotifyPropertyChanged
     public string Subtitle { get; }
     public string Duration { get; }
     public string DisplayTitle => $"{Number}  {Title}";
-    public string PlayGlyph => IsCurrent ? "Ⅱ" : "▶";
+    public string PlayGlyph
+    {
+        get => _playGlyph;
+        set
+        {
+            if (_playGlyph == value) return;
+            _playGlyph = value;
+            OnPropertyChanged();
+        }
+    }
     public string LikeGlyph => IsLiked ? "♥" : "♡";
     public Brush LikeColor => IsLiked ? new SolidColorBrush(Color.FromRgb(255, 91, 13)) : new SolidColorBrush(Color.FromRgb(218, 219, 222));
 
