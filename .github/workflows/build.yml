@@ -1,4 +1,4 @@
-name: Build
+name: Build and Release
 
 on:
   push:
@@ -7,14 +7,39 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
+    if: github.event_name != 'pull_request'
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Build WPF application
+
+      - name: Build
         run: dotnet build .\SoundCloudPort\SoundCloudPort.csproj --configuration Release
+
+      - name: Publish self-contained Windows x64
+        run: dotnet publish .\SoundCloudPort\SoundCloudPort.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -o .\artifacts\publish
+
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          Compress-Archive -Path .\artifacts\publish\* -DestinationPath .\artifacts\SoundCloudPort-0.1.0-win-x64.zip -Force
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: SoundCloudPort 0.1.0
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          make_latest: true
+          files: .\artifacts\SoundCloudPort-0.1.0-win-x64.zip
