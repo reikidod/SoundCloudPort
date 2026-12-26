@@ -137,7 +137,7 @@
             <Border Grid.Row="2" Background="#34363D"/>
 
             <!-- Transport controls -->
-            <Grid Grid.Row="3" Background="#22242A" Padding="17,0">
+            <Grid Grid.Row="3" Background="#22242A">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="22"/>
                     <ColumnDefinition Width="25"/>
