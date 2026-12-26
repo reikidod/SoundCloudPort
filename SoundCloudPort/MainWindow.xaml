@@ -35,7 +35,7 @@
                         <ComboBoxItem Content="Системный VPN"/>
                     </ComboBox>
                     <TextBlock Text="Прокси URL" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,12,0,6"/>
-                    <TextBox x:Name="ProxyAddressBox" Text="socks5://127.0.0.1:1080"/>
+                    <TextBox x:Name="ProxyAddressBox" Text="http://127.0.0.1:8080"/>
                     <Button Content="Проверить соединение" Click="TestConnection_Click" Background="{StaticResource AccentBrush}" Margin="0,12,0,0"/>
                     <TextBlock x:Name="ConnectionStatus" Text="Не проверено" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="8,10,4,0"/>
                     <TextBlock Text="SoundCloudPort • ранняя сборка" Foreground="#68717E" FontSize="10" Margin="8,24,0,0"/>
