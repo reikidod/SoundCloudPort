@@ -7,5 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SoundCloudPort</RootNamespace>
     <AssemblyName>SoundCloudPort</AssemblyName>
+    <Version>0.2.0</Version>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+    <FileVersion>0.2.0.0</FileVersion>
   </PropertyGroup>
 </Project>

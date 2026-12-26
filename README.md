@@ -1,17 +1,31 @@
 # SoundCloudPort
 
-Windows desktop client prototype built with C# and WPF (.NET 10).
+Windows desktop client prototype built with C# and WPF (.NET 10). The initial implementation is focused on a reliable network layer and a foundation for an official SoundCloud API client.
 
-## Current scope
+## Current release: 0.2.0
 
-- Dark desktop shell and navigation layout.
-- Network route selection: direct, custom HTTP/HTTPS proxy, or system VPN.
-- Basic connectivity check against the SoundCloud API host.
-- Initial separation of UI, models, and network client construction.
+- Dark WPF desktop shell with SoundCloud-inspired orange accent.
+- Direct connection and Windows VPN routing.
+- HTTP and HTTPS proxy support.
+- SOCKS5 proxy support (no-auth mode).
+- Network settings persist in `%AppData%\SoundCloudPort\settings.json`.
+- Connectivity check against the SoundCloud API host.
+- Self-contained Windows x64 portable package.
 
 ## Download
 
-The GitHub Releases page contains the self-contained Windows x64 prototype build. It does not require a separate .NET runtime installation.
+Get the latest portable Windows x64 build from [GitHub Releases](https://github.com/reikidod/SoundCloudPort/releases). Extract the ZIP and run `SoundCloudPort.exe`. No separate .NET runtime installation is required.
+
+## Network settings
+
+Examples:
+
+- Direct: select **Напрямую**.
+- HTTP proxy: `http://127.0.0.1:8080`.
+- HTTPS proxy: `https://proxy.example:8443`.
+- SOCKS5 proxy: `socks5://127.0.0.1:1080`.
+
+The SOCKS5 implementation currently supports servers that do not require username/password authentication. For a VPN application that creates a Windows network tunnel, select **Системный VPN** or **Напрямую**; both use Windows routing and do not create a separate proxy tunnel.
 
 ## Build from source
 
@@ -27,10 +41,15 @@ dotnet build .\SoundCloudPort\SoundCloudPort.csproj -c Release
 dotnet run --project .\SoundCloudPort\SoundCloudPort.csproj
 ```
 
-## Current limitations
+## Next milestones
 
-This is an early technical prototype, not a complete SoundCloud player. OAuth sign-in, API-backed discovery/library, audio playback, persistent settings, SOCKS5 proxy support, and an installer are not implemented yet. API integration will follow SoundCloud's official developer terms and attribution requirements. The application does not download tracks or bypass content protection.
+- Official OAuth 2.1 authorization with PKCE.
+- API-backed search, track details, and user library.
+- Playback and queue using official stream endpoints.
+- Installer and update flow.
+
+OAuth and API features require credentials for a registered SoundCloud application and must comply with SoundCloud's current developer terms, attribution, and playback rules. The application does not download tracks or bypass content protection.
 
 ## Rust migration
 
-The code is being structured so networking and domain logic can later be ported behind equivalent interfaces. WPF is the initial Windows UI prototype; a future Rust UI can replace it independently.
+C# / WPF is the first Windows implementation. Networking and domain logic are separated into services so they can later be ported to Rust behind equivalent interfaces.

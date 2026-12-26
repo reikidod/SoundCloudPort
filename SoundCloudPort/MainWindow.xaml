@@ -22,9 +22,9 @@
                     </StackPanel>
                     <TextBlock Text="WORKSPACE" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,12"/>
                     <Button Content="⌂   Главная" HorizontalContentAlignment="Left" Margin="0,2" Background="#292F39"/>
-                    <Button Content="⌕   Поиск и обзор" HorizontalContentAlignment="Left" Margin="0,2"/>
-                    <Button Content="♫   Медиатека" HorizontalContentAlignment="Left" Margin="0,2"/>
-                    <Button Content="☷   Очередь" HorizontalContentAlignment="Left" Margin="0,2"/>
+                    <Button Content="⌕   Поиск и обзор" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Подключение SoundCloud API — следующий этап"/>
+                    <Button Content="♫   Медиатека" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Подключение SoundCloud API — следующий этап"/>
+                    <Button Content="☷   Очередь" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False" ToolTip="Появится вместе с воспроизведением"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom">
                     <TextBlock Text="ПОДКЛЮЧЕНИЕ" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,10"/>
@@ -34,11 +34,13 @@
                         <ComboBoxItem Content="Пользовательский прокси"/>
                         <ComboBoxItem Content="Системный VPN"/>
                     </ComboBox>
-                    <TextBlock Text="Прокси URL" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,12,0,6"/>
+                    <TextBlock Text="Адрес прокси" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="8,12,0,6"/>
                     <TextBox x:Name="ProxyAddressBox" Text="http://127.0.0.1:8080"/>
-                    <Button Content="Проверить соединение" Click="TestConnection_Click" Background="{StaticResource AccentBrush}" Margin="0,12,0,0"/>
+                    <TextBlock Text="HTTP(S): http://host:port     SOCKS5: socks5://host:port"
+                               Foreground="{StaticResource MutedBrush}" FontSize="9" TextWrapping="Wrap" Margin="8,7,4,0"/>
+                    <Button x:Name="TestConnectionButton" Content="Проверить соединение" Click="TestConnection_Click" Background="{StaticResource AccentBrush}" Margin="0,12,0,0"/>
                     <TextBlock x:Name="ConnectionStatus" Text="Не проверено" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="8,10,4,0"/>
-                    <TextBlock Text="SoundCloudPort • ранняя сборка" Foreground="#68717E" FontSize="10" Margin="8,24,0,0"/>
+                    <TextBlock Text="SoundCloudPort • 0.2.0" Foreground="#68717E" FontSize="10" Margin="8,24,0,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -58,8 +60,9 @@
             </DockPanel>
             <Border Grid.Row="1" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22" Margin="0,0,0,18">
                 <StackPanel>
-                    <TextBlock Text="Начнём с подключения" FontSize="19" FontWeight="SemiBold"/>
-                    <TextBlock Text="Сначала проверим сетевой маршрут. Затем добавим авторизацию, поиск и воспроизведение через официальные возможности SoundCloud API." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" MaxWidth="720"/>
+                    <TextBlock Text="Сетевое подключение готово к настройке" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock Text="Выбери прямое соединение, HTTP/HTTPS или SOCKS5 прокси. Выбор и адрес сохраняются между запусками. Проверка соединения обращается к официальному API-хосту SoundCloud."
+                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" MaxWidth="720"/>
                 </StackPanel>
             </Border>
             <Grid Grid.Row="2">
@@ -70,18 +73,20 @@
                 </Grid.ColumnDefinitions>
                 <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22">
                     <StackPanel>
-                        <TextBlock Text="Быстрый старт" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="01  Настрой сетевой маршрут" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
-                        <TextBlock Text="02  Проверь доступность API" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
-                        <TextBlock Text="03  Подключи аккаунт SoundCloud" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+                        <TextBlock Text="Ближайшие этапы" FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock Text="01  Официальная OAuth-авторизация" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
+                        <TextBlock Text="02  Поиск и страницы треков" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+                        <TextBlock Text="03  Очередь и воспроизведение" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+                        <TextBlock Text="04  Медиатека и синхронизация" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="2" Background="{StaticResource PanelBrush}" CornerRadius="14" Padding="22">
                     <StackPanel>
-                        <TextBlock Text="Статус проекта" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="Интерфейс и сетевые настройки" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
-                        <TextBlock Text="OAuth и воспроизведение — в разработке" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                        <TextBlock Text="Контент будет загружаться через официальные API и в рамках их условий." Foreground="#68717E" TextWrapping="Wrap" FontSize="11" Margin="0,18,0,0"/>
+                        <TextBlock Text="Что работает сейчас" FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock Text="Сетевой маршрут: Direct / VPN" Foreground="{StaticResource MutedBrush}" Margin="0,18,0,0"/>
+                        <TextBlock Text="HTTP(S) и SOCKS5 прокси" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"/>
+                        <TextBlock Text="Автосохранение сетевых настроек" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"/>
+                        <TextBlock Text="Авторизация и музыкальные функции появятся после подключения официальных API credentials." Foreground="#68717E" TextWrapping="Wrap" FontSize="11" Margin="0,18,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -90,12 +95,12 @@
             <DockPanel>
                 <StackPanel>
                     <TextBlock Text="Ничего не воспроизводится" FontWeight="SemiBold"/>
-                    <TextBlock Text="Плеер появится после подключения API" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,3,0,0"/>
+                    <TextBlock Text="Плеер будет активирован после интеграции API" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,3,0,0"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button Content="|◀" Margin="4,0"/>
-                    <Button Content="▶" Margin="4,0" Background="{StaticResource AccentBrush}"/>
-                    <Button Content="▶|" Margin="4,0"/>
+                    <Button Content="|◀" Margin="4,0" IsEnabled="False"/>
+                    <Button Content="▶" Margin="4,0" Background="{StaticResource AccentBrush}" IsEnabled="False"/>
+                    <Button Content="▶|" Margin="4,0" IsEnabled="False"/>
                 </StackPanel>
                 <TextBlock DockPanel.Dock="Right" Text="00:00  ━━━━━━━━━  00:00" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
             </DockPanel>
